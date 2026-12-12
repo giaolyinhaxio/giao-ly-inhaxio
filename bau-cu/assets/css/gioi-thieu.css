@@ -1,0 +1,59 @@
+/* Điều hướng chung */
+body .home-breadcrumb, body .roster-crumbs, body .page-intro > :is(.page-back,.breadcrumb,.staff-back,span),
+body .ev-detail-toolbar > button:first-child, body #page-bau-cu button.election-back { display:none!important }
+body .roster-page-top { justify-content:flex-end }
+body .page-intro { max-width:none; text-align:center; margin-bottom:28px }
+body .page.content-page { padding-bottom:144px }
+body .site-footer { padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) }
+#app-parent {
+  position:sticky; z-index:15; align-self:flex-start; flex:none; margin:16px 0 0 max(18px, calc((100% - 1152px)/2));
+  top:calc(10px + env(safe-area-inset-top,0px));
+  width:48px; height:48px; border:1px solid #c5d9f3; padding:0;
+  border-radius:12px; background:#edf4ff; color:#194f94; font:24px/1 system-ui;
+  box-shadow:0 4px 16px #173e7826; cursor:pointer;
+}
+#app-parent:hover { background:#edf4ff }
+body #app-parent[hidden], .bio-card[hidden], .bio-screen [hidden], .ban-grid > [hidden] { display:none!important }
+body .bio-card { display:block; color:#19365e; text-decoration:none; margin:0 0 24px; overflow-wrap:anywhere }
+body .bio-card h2 { margin:0 0 12px; font:700 clamp(18px,2vw,24px)/1.4 system-ui; text-align:center; text-transform:uppercase }
+body .bio-card p { color:#354f6e; margin:0; font-size:16px; line-height:1.8;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden }
+body .bio-card:hover { border-color:#93b6e5 }
+#page-su-kien:has(.ev-detail-toolbar) .bio-card,
+#page-bau-cu:has(#election-admin:not([hidden]) #election-home[hidden]) .bio-card,
+#page-bau-cu:has(#election-public:not([hidden]) #election-ballot:not([hidden])) .bio-card { display:none }
+body .bio-screen h1 { font:700 clamp(23px,3vw,32px)/1.4 system-ui; text-align:center; margin:0 0 26px; text-transform:uppercase }
+.bio-full { max-width:800px; margin:auto; background:#fff; border:1px solid #d4e1f3; padding:clamp(20px,4vw,40px); border-radius:20px }
+.bio-full > p { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:17px; line-height:1.85 }
+.bio-full > button { display:block; margin:24px 0 0 auto }
+.bio-editor { display:grid; gap:14px }
+.bio-editor input,.bio-editor textarea { width:100%; min-width:0; resize:vertical; padding:14px; border:1px solid #b3c9e4; border-radius:12px; font:16px/1.6 system-ui; color:#183961 }
+.bio-actions { display:flex; justify-content:flex-end; gap:10px }
+.bio-full .bio-status:not(:empty) { margin-top:12px; font-size:15px; color:#8d3a33 }
+
+#page-bau-cu > .page-intro {display:block;margin:0 0 26px}
+#page-bau-cu > .page-intro h1 {font:700 30px/1.35 system-ui;text-align:center;margin:0}
+#page-bau-cu #election-cancel-vote {display:none}
+#page-bau-cu .bio-card {background:#eef5ff;border:1px solid #cbdff5;border-radius:18px;padding:22px}
+
+@media(max-width:760px){
+  html { scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px)) }
+  body #floating-page-actions {
+    z-index:14; left:0; right:0; bottom:0; flex-direction:row; justify-content:flex-end;
+    align-items:center; background:#fff; border-top:1px solid #dce6f3;
+    padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));
+  }
+
+  body #scroll-top-button,body #app-parent,body #refresh-page-button { height:46px; box-shadow:none }
+  body #app-parent { width:46px }
+  body .toast { bottom:calc(78px + env(safe-area-inset-bottom,0px)) }
+  body .page.content-page { padding-bottom:42px }
+}
+
+.bio-screen h1 {overflow-wrap:anywhere}
+.bio-editor {grid-template-columns:minmax(0,1fr)}
+.bio-editor label {font-weight:600;color:#25456e}
+.bio-editor input {font-weight:600}
+.bio-editor textarea {line-height:1.65}
+.site-shell:has(#app-parent:not([hidden])) main > .page.content-page {padding-top:12px}
+#app-parent { margin-bottom:0; box-shadow:0 3px 9px #173e7812 }

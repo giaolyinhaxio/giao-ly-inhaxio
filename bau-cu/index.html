@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Bầu cử Ban Đại diện Giáo lý Inhaxio.">
+  <title>Bầu cử Inhaxio</title>
+  <link rel="icon" href="assets/logo-inhaxio.jpg">
+  <link rel="stylesheet" href="assets/app.css?v=events5">
+  <script src="assets/js/chung.js?v=events5" defer></script>
+  <script src="assets/js/bau-cu/quan-ly.js?v=events5" defer></script>
+  <script src="assets/js/bau-cu/thanh-vien.js?v=events5" defer></script>
+  <script src="assets/js/bau-cu/ket-qua-lich-su.js?v=events5" defer></script>
+  <script src="assets/js/bau-cu/chuan-bi.js?v=events5" defer></script>
+  <script src="assets/js/bau-cu/bo-phieu.js?v=events5" defer></script>
+  <script src="assets/js/dang-nhap.js?v=events5" defer></script>
+  <script src="assets/js/dieu-huong.js?v=events5" defer></script>
+  <link rel="stylesheet" href="assets/css/gioi-thieu.css">
+  <script src="assets/js/gioi-thieu.js" defer></script>
+  <script src="assets/app.js?v=events5" defer></script>
+  <!-- Mobile icons v1 -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=1">
+  <meta name="apple-mobile-web-app-title" content="Bầu cử Inhaxio">
+  <link rel="manifest" href="/assets/site.webmanifest?v=1">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a href="#bau-cu" class="brand" aria-label="Về trang Bầu cử">
+        <img src="assets/logo-inhaxio.jpg" alt="Logo Giáo lý Inhaxio">
+        <span><strong>BẦU CỬ INHAXIO</strong><small>Mọi sự cho vinh danh Thiên Chúa hơn</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Danh mục chính">
+        <a href="#bau-cu" data-nav="bau-cu">Bầu cử</a>
+      </nav>
+      <div class="header-actions">
+        <span id="account-chip" class="account-chip" hidden></span>
+        <button id="header-auth" class="header-auth" type="button">Đăng nhập</button>
+        <button id="header-logout" class="header-auth" type="button" hidden>Đăng xuất</button>
+        <button id="menu-button" class="menu-button" type="button" aria-label="Mở danh mục" aria-expanded="false"
+          aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+    <nav id="drawer" class="drawer" aria-label="Danh mục trang" hidden inert>
+      <div class="drawer-top"><span>DANH MỤC</span><button id="close-menu" type="button" class="icon-button"
+          aria-label="Đóng danh mục">✕</button></div>
+      <a href="#bau-cu" data-nav="bau-cu">Bầu cử</a>
+      <div class="drawer-separator"></div>
+      <button id="drawer-auth" type="button" class="drawer-auth">Đăng nhập tài khoản</button>
+      <button id="drawer-logout" type="button" class="drawer-auth" hidden>Đăng xuất</button>
+    </nav>
+    <main>
+      <!-- include: pages/bau-cu/index.html -->
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="assets/logo-inhaxio.jpg" alt=""><span>BẦU CỬ INHAXIO<small>Mọi sự cho vinh danh Thiên Chúa hơn</small></span></div><span>Đoàn Thiếu Nhi Thánh Thể Việt Nam · Giáo xứ Thánh Inhaxio,
+        Tokyo</span>
+    </footer>
+  </div>
+  <!-- include: components/dialog-dang-nhap.html -->
+  <!-- include: components/dialog-thanh-vien.html -->
+  <!-- include: components/dialog-chon-ung-cu-vien.html -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
