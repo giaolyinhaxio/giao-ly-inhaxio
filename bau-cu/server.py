@@ -21,8 +21,10 @@ from template_loader import render_html
 ROOT = Path(__file__).resolve().parent
 HOST = os.environ.get("INHAXIO_HOST", "0.0.0.0" if os.getenv("RENDER") else "127.0.0.1")
 PORT = int(os.environ.get("PORT") or os.environ.get("INHAXIO_PORT", "8000"))
-SESSION_SECONDS = 60 * 60 * 24 * 7
+SESSION_SECONDS = 60 * 60 * 24 * 7  # Giới hạn phía máy chủ cho phiên tạm
+REMEMBER_SECONDS = 60 * 60 * 24 * 30
 STATIC = {
+    "/assets/css/ghi-nho.css": ("assets/css/ghi-nho.css", "text/css; charset=utf-8"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/assets/app.css": ("assets/app.css", "text/css; charset=utf-8"),
@@ -107,12 +109,12 @@ def cloud_verify_credentials(username, password):
     }
 
 
-def cloud_create_session(user_id):
+def cloud_create_session(user_id, lifetime):
     token = secrets.token_hex(32)
     supabase_data_client().table("giaoly_app_sessions").insert({
         "token_hash": hashlib.sha256(token.encode()).hexdigest(),
         "user_id": user_id,
-        "expires": int(time.time()) + SESSION_SECONDS,
+        "expires": int(time.time()) + lifetime,
     }).execute()
     return token
 
@@ -201,8 +203,10 @@ class Handler(BaseHTTPRequestHandler):
         token = cookies.get("inhaxio_session")
         return cloud_user_from_token(token.value) if token else None
 
-    def _session_cookie(self, user_id):
-        token = cloud_create_session(user_id)
+    def _session_cookie(self, user_id, remember):
+        lifetime = REMEMBER_SECONDS if remember else SESSION_SECONDS
+        token = cloud_create_session(user_id, lifetime)
+        max_age = f"; Max-Age={lifetime}" if remember else ""
         secure = (
             "; Secure"
             if os.getenv("RENDER") or os.environ.get("INHAXIO_PUBLIC_URL", "").startswith("https://")
@@ -210,7 +214,7 @@ class Handler(BaseHTTPRequestHandler):
         )
         return (
             f"inhaxio_session={token}; HttpOnly; SameSite=Lax; "
-            f"Path=/; Max-Age={SESSION_SECONDS}{secure}"
+            f"Path=/{max_age}{secure}"
         )
 
     def _require_admin(self):
@@ -470,7 +474,7 @@ class Handler(BaseHTTPRequestHandler):
                 account = cloud_verify_credentials(
                     data.get("username"), data.get("password")
                 )
-                cookie = self._session_cookie(account["id"])
+                cookie = self._session_cookie(account["id"], data.get("remember") is True)
                 self._json(200, {"ok": True}, cookie)
                 return
 

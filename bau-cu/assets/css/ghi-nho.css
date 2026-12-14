@@ -1,0 +1,26 @@
+#auth-remember-row:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+  line-height: 1.4;
+  font-size: .92rem;
+  font-weight: 650;
+}
+#auth-remember-row small {
+  display: block;
+  color: #526783;
+  font-size: .82rem;
+  font-weight: 400;
+  margin-top: 2px;
+}
+#auth-remember {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  padding: 0;
+  accent-color: #164d93;
+  cursor: pointer;
+}
