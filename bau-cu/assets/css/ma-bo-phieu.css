@@ -1,0 +1,44 @@
+@media (min-width: 701px) {
+  #election-home .election-dashboard { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr }
+}
+@media (max-width: 700px) {
+  #election-home .election-dashboard { grid-template-columns:minmax(0,1fr); gap:12px }
+}
+#election-go-qr {
+  text-decoration:none;
+  background:#fff1dc;
+  border-color:#f2d3a1;
+  font-family:inherit;
+  font-size:1rem;
+}
+#election-go-qr strong { color:#774413 }
+#election-go-qr span { color:#705635 }
+#page-election-qr .qr-sheet {
+  box-sizing:border-box;
+  display:grid;
+  justify-items:center;
+  margin: 8px auto 40px;
+  width:min(100%,480px);
+  padding:clamp(14px,4vw,32px);
+  background:white;
+  border:1px solid #d6e4f5;
+  border-radius:24px;
+  box-shadow:0 12px 34px #183b6810;
+  text-align:center;
+}
+#page-election-qr .qr-sheet h1 {
+  font:750 clamp(23px,4vw,30px)/1.3 system-ui;
+  color:#152e56;
+  margin:0;
+}
+#page-election-qr .qr-sheet p {margin:8px 0;color:#486482;font:400 1rem/1.55 system-ui}
+#page-election-qr img { width:min(100%,328px); height:auto; display:block }
+#page-election-qr .primary-button {
+  width:min(100%,328px);
+  min-height:48px;
+  margin-top:8px;
+  text-decoration:none;
+  box-sizing:border-box;
+}
+#election-live-screen #election-qr { justify-items:center }
+#election-public { scroll-margin-top:92px }

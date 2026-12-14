@@ -93,7 +93,13 @@ const GioiThieu = (() => {
     finally {saving=save.disabled=cancel.disabled=titleInput.disabled=field.disabled=false;}
   };
   back.onclick=()=>{
+    if (location.hash === '#ma-qr') { location.hash = 'bau-cu'; return; }
     if(detail){location.hash=detail;return;}
+    if (location.hash === '#bo-phieu' && $('#election-ballot').hidden) {
+      electionAdminView = 'home';
+      location.hash = 'bau-cu';
+      return;
+    }
     {
       if(!$('#election-ballot').hidden && !$('#election-public').hidden) return $('#election-cancel-vote').click();
       if(admin() && electionAdminView!=='home'){

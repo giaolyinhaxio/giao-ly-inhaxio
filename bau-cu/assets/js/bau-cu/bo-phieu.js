@@ -1,4 +1,12 @@
 "use strict";
+function openBallot() {
+  if (!$("#election-thanks").hidden || electionData.election?.status !== "open" ||
+      electionData.election.cancelled || !$("#election-admin").hidden) return;
+  $("#election-candidates").hidden = true;
+  $("#election-enter-vote").hidden = true;
+  $("#election-ballot").hidden = false;
+}
+
 $("#election-enter-vote").addEventListener("click", async () => {
   try {
     await loadElection();
@@ -7,9 +15,7 @@ $("#election-enter-vote").addEventListener("click", async () => {
       return;
     }
 
-    $("#election-candidates").hidden = true;
-    $("#election-enter-vote").hidden = true;
-    $("#election-ballot").hidden = false;
+    openBallot();
   } catch (error) {
     showElectionError(error);
   }

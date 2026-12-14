@@ -21,7 +21,9 @@ async function loadElection() {
   stopElectionPoll();
   electionData = await request("/api/election");
   const election = electionData.election;
-  const isAdmin = state.user?.role === "admin";
+  const ballotPage = location.hash === "#bo-phieu";
+  if (!ballotPage && location.hash !== "#bau-cu") return;
+  const isAdmin = !ballotPage && state.user?.role === "admin";
   const activeElection = election && !election.cancelled && election.status !== "published";
   const labels = { draft: "Đang chuẩn bị", open: "Đang bầu cử", closed: "Đã kết thúc", published: "Đã công bố" };
   $("#election-message").hidden = true;
@@ -123,8 +125,12 @@ async function loadElection() {
     label.append(input, textElement("span", "", candidate.full_name));
     ballotList.append(label);
   }
-  if (location.hash === "#bau-cu") electionPoll = setInterval(async () => {
-    if (location.hash !== "#bau-cu" || !$("#election-ballot").hidden) return;
+  if (ballotPage && !hasVoted && election.status === "open") {
+    openBallot();
+    $("#election-public").scrollIntoView({block:"start"});
+  }
+  if (["#bau-cu", "#bo-phieu"].includes(location.hash)) electionPoll = setInterval(async () => {
+    if (!["#bau-cu", "#bo-phieu"].includes(location.hash) || !$("#election-ballot").hidden) return;
     try {
       const latest = (await request("/api/election")).election;
       if (latest?.id !== electionData.election?.id ||

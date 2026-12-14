@@ -3,13 +3,8 @@ function renderElectionQr(election) {
   const panel = $("#election-qr");
   panel.hidden = election.status !== "open";
   if (panel.hidden) return;
-  const url = `${location.origin}${location.pathname}#bau-cu`;
-  const publicReady = location.protocol === "https:" && !["127.0.0.1", "localhost", "::1"].includes(location.hostname);
-  $("#election-public-link").href = url;
-  $("#election-public-link").textContent = url;
-  $("#election-qr-image").hidden = !publicReady;
-  $("#election-qr-note").hidden = publicReady;
-  if (publicReady) $("#election-qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
+  $("#election-public-link").href = $("#qr-vote-link").href;
+  $("#election-qr-image").src = "/assets/ma-bo-phieu.svg";
 }
 
 async function loadElectionResults(publicView = false) {

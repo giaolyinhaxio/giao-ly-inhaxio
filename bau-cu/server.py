@@ -24,6 +24,8 @@ PORT = int(os.environ.get("PORT") or os.environ.get("INHAXIO_PORT", "8000"))
 SESSION_SECONDS = 60 * 60 * 24 * 7  # Giới hạn phía máy chủ cho phiên tạm
 REMEMBER_SECONDS = 60 * 60 * 24 * 30
 STATIC = {
+    "/assets/ma-bo-phieu.svg": ("assets/ma-bo-phieu.svg", "image/svg+xml"),
+    "/assets/css/ma-bo-phieu.css": ("assets/css/ma-bo-phieu.css", "text/css; charset=utf-8"),
     "/assets/css/ghi-nho.css": ("assets/css/ghi-nho.css", "text/css; charset=utf-8"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
@@ -234,7 +236,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(contents)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data: https://api.qrserver.com; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(contents)
             return

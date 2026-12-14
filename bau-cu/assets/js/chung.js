@@ -47,10 +47,13 @@ function toggleMenu(open) {
 function route() {
   const key=GioiThieu.detailKey(location.hash.slice(1));
   stopElectionPoll();
-  $('#page-bau-cu').hidden=!!key;
+  const qr = location.hash === '#ma-qr' && state.user?.role === 'admin';
+  $('#page-election-qr').hidden = !qr;
+  $('#page-bau-cu').hidden = !!key || qr;
+  $('#election-admin').hidden = true;
   GioiThieu.show('bau-cu',key);
-  if(!key) {
-    if(location.hash!=='#bau-cu') history.replaceState(null,'','#bau-cu');
+  if(!key && !qr) {
+    if(!['#bau-cu','#bo-phieu'].includes(location.hash)) history.replaceState(null,'','#bau-cu');
     if(state.user?.role!=='admin') electionAdminView='home';
     loadElection().catch(showElectionError);
   }

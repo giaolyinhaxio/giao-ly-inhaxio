@@ -8,13 +8,6 @@
   font-size: .92rem;
   font-weight: 650;
 }
-#auth-remember-row small {
-  display: block;
-  color: #526783;
-  font-size: .82rem;
-  font-weight: 400;
-  margin-top: 2px;
-}
 #auth-remember {
   flex: none;
   width: 21px;
