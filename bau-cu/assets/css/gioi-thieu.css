@@ -57,3 +57,35 @@ body .bio-screen h1 { font:700 clamp(23px,3vw,32px)/1.4 system-ui; text-align:ce
 .bio-editor textarea {line-height:1.65}
 .site-shell:has(#app-parent:not([hidden])) main > .page.content-page {padding-top:12px}
 #app-parent { margin-bottom:0; box-shadow:0 3px 9px #173e7812 }
+
+/* BEGIN MOBILE ELECTION 18 */
+:root { --header-height:90px }
+@media(max-width:670px) {
+  :root { --header-height:72px }
+}
+body .site-header {
+  position:sticky; top:0; z-index:16; flex-shrink:0;
+  box-sizing:border-box;
+  height:calc(var(--header-height) + env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  background:#fff;
+}
+body #app-parent {
+  top:calc(var(--header-height) + env(safe-area-inset-top,0px) + 10px);
+}
+@media(max-width:760px) {
+  body #floating-page-actions {
+    left:auto; right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    width:auto; flex-direction:column; align-items:flex-end;
+    gap:8px; background:transparent; border:0; padding:0;
+    pointer-events:none;
+  }
+  body #floating-page-actions button {
+    pointer-events:auto; height:44px;
+    box-shadow:0 3px 12px #173e781f;
+  }
+  body #scroll-top-button { width:44px; padding:0; font-size:24px }
+  body #refresh-page-button { padding:0 14px; font-size:14px }
+}
+/* END MOBILE ELECTION 18 */
